@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RGB Color Mixer</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: #f0f0f0;
+  }
+  .slider-container {
+    margin-bottom: 20px;
+  }
+  label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+  }
+  input[type=range] {
+    width: 100%;
+  }
+  .color-preview {
+    width: 200px;
+    height: 200px;
+    border: 1px solid #ccc;
+    margin-top: 20px;
+    background-color: rgb(0,0,0);
+  }
+  .hex-code {
+    margin-top: 10px;
+    font-size: 1.2em;
+    font-family: monospace;
+  }
+</style>
+</head>
+<body>
+  <div class="slider-container">
+    <label for="redRange">Red: <span id="redValue">128</span></label>
+    <input type="range" id="redRange" min="0" max="255" value="128" />
+  </div>
+  <div class="slider-container">
+    <label for="greenRange">Green: <span id="greenValue">128</span></label>
+    <input type="range" id="greenRange" min="0" max="255" value="128" />
+  </div>
+  <div class="slider-container">
+    <label for="blueRange">Blue: <span id="blueValue">128</span></label>
+    <input type="range" id="blueRange" min="0" max="255" value="128" />
+  </div>
+  
+  <div class="color-preview" id="colorPreview"></div>
+  <div class="hex-code" id="hexCode">#808080</div>
+  
+<script>
+  const redSlider = document.getElementById('redRange');
+  const greenSlider = document.getElementById('greenRange');
+  const blueSlider = document.getElementById('blueRange');
+
+  const redValueSpan = document.getElementById('redValue');
+  const greenValueSpan = document.getElementById('greenValue');
+  const blueValueSpan = document.getElementById('blueValue');
+
+  const colorPreview = document.getElementById('colorPreview');
+  const hexCodeDisplay = document.getElementById('hexCode');
+
+  function componentToHex(c) {
+    const hex = c.toString(16);
+    return hex.length === 1 ? "0" + hex : hex;
+  }
+
+  function updateColor() {
+    const r = parseInt(redSlider.value);
+    const g = parseInt(greenSlider.value);
+    const b = parseInt(blueSlider.value);
+
+    // Update number displays
+    redValueSpan.textContent = r;
+    greenValueSpan.textContent = g;
+    blueValueSpan.textContent = b;
+
+    // Update background color
+    const rgbString = `rgb(${r}, ${g}, ${b})`;
+    colorPreview.style.backgroundColor = rgbString;
+
+    // Convert to hex
+    const hexColor = "#" + componentToHex(r) + componentToHex(g) + componentToHex(b);
+    hexCodeDisplay.textContent = hexColor;
+  }
+
+  // Add event listeners
+  redSlider.addEventListener('input', updateColor);
+  greenSlider.addEventListener('input', updateColor);
+  blueSlider.addEventListener('input', updateColor);
+
+  // Initialize
+  window.addEventListener('load', updateColor);
+</script>
+</body>
+</html>
